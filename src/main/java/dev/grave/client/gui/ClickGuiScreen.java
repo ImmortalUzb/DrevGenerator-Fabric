@@ -156,7 +156,7 @@ public final class ClickGuiScreen extends Screen {
                 settingY += 34;
             }
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override

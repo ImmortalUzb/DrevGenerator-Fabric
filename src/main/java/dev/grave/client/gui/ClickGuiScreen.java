@@ -1,6 +1,12 @@
 package dev.grave.client.gui;
-import dev.grave.client.GraveClient;import dev.grave.client.core.*;import dev.grave.client.input.KeybindManager;
-import net.minecraft.client.gui.GuiGraphics;import net.minecraft.client.gui.screens.Screen;import net.minecraft.network.chat.Component;import org.lwjgl.glfw.GLFW;
+import dev.grave.client.GraveClient;
+import dev.grave.client.core.*;
+import dev.grave.client.core.Module;
+import dev.grave.client.input.KeybindManager;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import org.lwjgl.glfw.GLFW;
 public final class ClickGuiScreen extends Screen {
  private Category category=Category.VISUALS;private Module selected;private static final int W=610,H=360;
  public ClickGuiScreen(){super(Component.literal("GRAVE"));}

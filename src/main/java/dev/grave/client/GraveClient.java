@@ -1,0 +1,19 @@
+package dev.grave.client;
+import dev.grave.client.config.ConfigManager;
+import dev.grave.client.core.ModuleManager;
+import dev.grave.client.input.KeybindManager;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+public final class GraveClient implements ClientModInitializer {
+ public static final String MOD_ID="grave";
+ public static final Logger LOGGER=LoggerFactory.getLogger(MOD_ID);
+ public static final ModuleManager MODULES=new ModuleManager();
+ @Override public void onInitializeClient() {
+  MODULES.registerDefaults(); ConfigManager.load(); KeybindManager.initialize();
+  ClientTickEvents.END_CLIENT_TICK.register(client->{KeybindManager.tick(client); MODULES.tick(client);});
+  ClientTickEvents.CLIENT_STOPPING.register(client->ConfigManager.save());
+  LOGGER.info("GRAVE Client 0.2.0 initialized");
+ }
+}

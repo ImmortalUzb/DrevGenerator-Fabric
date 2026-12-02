@@ -7,6 +7,9 @@ import dev.grave.client.core.Module;
 import dev.grave.client.input.KeybindManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 import java.util.List;
@@ -106,8 +109,10 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
-        if (button != 0 && button != 1) return super.mouseClicked(mx, my, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x(), my = event.y();
+        int button = event.button();
+        if (button != 0 && button != 1) return super.mouseClicked(event, doubleClick);
         int x = left(), y = top();
         if (button == 0 && mx >= x && mx <= x + W && my >= y && my <= y + 42) {
             dragging = true; dragOffsetX = (int) mx - x; dragOffsetY = (int) my - y; return true;
@@ -155,32 +160,37 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+        double mx = event.x(), my = event.y();
+        int button = event.button();
         if (dragging && button == 0) {
             panelX = Math.max(0, Math.min(width - W, (int) mx - dragOffsetX));
             panelY = Math.max(0, Math.min(height - H, (int) my - dragOffsetY));
             return true;
         }
-        return super.mouseDragged(mx, my, button, dx, dy);
+        return super.mouseDragged(event, dx, dy);
     }
 
     @Override
-    public boolean mouseReleased(double mx, double my, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
+        int button = event.button();
         if (button == 0) dragging = false;
-        return super.mouseReleased(mx, my, button);
+        return super.mouseReleased(event);
     }
 
     @Override
-    public boolean charTyped(char character, int modifiers) {
+    public boolean charTyped(CharacterEvent event) {
+        char character = (char) event.codepoint();
         if (searchFocused && !Character.isISOControl(character) && search.length() < 32) {
             search += character;
             return true;
         }
-        return super.charTyped(character, modifiers);
+        return super.charTyped(event);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
         if (KeybindManager.isBinding()) {
             KeybindManager.acceptBinding(keyCode);
             return true;
@@ -192,7 +202,7 @@ public final class ClickGuiScreen extends Screen {
         if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT) {
             onClose(); return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package dev.grave.client.modules.visual;
-import dev.grave.client.core.*;import org.lwjgl.glfw.GLFW;
+import dev.grave.client.core.*;
+import dev.grave.client.core.Module;
+import org.lwjgl.glfw.GLFW;
 public final class TargetInfoModule extends Module {
  public final ModeSetting anchor=add(new ModeSetting("Panel position","Right","Left","Right","Top"));
  public final BoolSetting showDistance=add(new BoolSetting("Show distance",true));

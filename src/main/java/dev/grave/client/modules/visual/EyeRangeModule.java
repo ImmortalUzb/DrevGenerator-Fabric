@@ -74,7 +74,7 @@ public final class EyeRangeModule extends Module {
         double horizontal = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
         float desiredYaw = (float) (Math.toDegrees(Math.atan2(delta.z, delta.x)) - 90.0);
         float desiredPitch = (float) -Math.toDegrees(Math.atan2(delta.y, horizontal));
-        yawDelta = Mth.wrapDegrees(desiredYaw - client.player.getYRot());
+        yawDelta = (float) Mth.wrapDegrees((double) desiredYaw - client.player.getYRot());
         pitchDelta = desiredPitch - client.player.getXRot();
 
         float maxStep = (float) maxTurnPerTick.get();

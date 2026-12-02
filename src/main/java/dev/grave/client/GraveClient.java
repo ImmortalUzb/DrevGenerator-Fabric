@@ -6,6 +6,7 @@ import dev.grave.client.input.KeybindManager;
 import dev.grave.client.render.HudRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,7 +26,7 @@ public final class GraveClient implements ClientModInitializer {
             KeybindManager.tick(client);
             MODULES.tick(client);
         });
-        ClientTickEvents.CLIENT_STOPPING.register(client -> ConfigManager.save());
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> ConfigManager.save());
         LOGGER.info("GRAVE Client 0.3.0 initialized");
     }
 }

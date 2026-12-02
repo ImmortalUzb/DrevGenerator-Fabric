@@ -1,5 +1,7 @@
 package dev.grave.client.modules.visual;
-import dev.grave.client.core.*;import org.lwjgl.glfw.GLFW;
+import dev.grave.client.core.*;
+import dev.grave.client.core.Module;
+import org.lwjgl.glfw.GLFW;
 public final class RangeDisplayModule extends Module {
  public final NumberSetting displayRange=add(new NumberSetting("Eye display range",32,1,64,1));
  public final BoolSetting showPlayers=add(new BoolSetting("Players",true));

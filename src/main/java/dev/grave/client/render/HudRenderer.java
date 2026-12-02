@@ -2,6 +2,7 @@ package dev.grave.client.render;
 
 import dev.grave.client.GraveClient;
 import dev.grave.client.modules.visual.HudInfoModule;
+import dev.grave.client.modules.visual.EyeRangeModule;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -45,6 +46,27 @@ public final class HudRenderer {
         if (hud.facing.get()) {
             String direction = client.player.getDirection().getName().toUpperCase(java.util.Locale.ROOT);
             drawLine(graphics, client, x, y + line * lineHeight, "FACING: " + direction, white, background);
+        }
+
+        EyeRangeModule eye = GraveClient.MODULES.eyeRange();
+        if (eye != null && eye.enabled()) {
+            int eyeY = y + (line + 1) * lineHeight + 4;
+            drawLine(graphics, client, x, eyeY, "EYE RANGE / DIAGNOSTICS", purple, background);
+            if (eye.eyeDistance() >= 0.0) {
+                drawLine(graphics, client, x, eyeY + lineHeight,
+                        String.format(java.util.Locale.ROOT, "TARGET: %s  %.1fm  (%s)",
+                                eye.targetName(), eye.eyeDistance(), eye.targetPointName()), white, background);
+                if (eye.showRotation.get()) {
+                    drawLine(graphics, client, x, eyeY + lineHeight * 2,
+                            String.format(java.util.Locale.ROOT, "ROT Δ Y/P: %.1f / %.1f  STEP: %.1f / %.1f",
+                                    eye.yawDelta(), eye.pitchDelta(), eye.yawStep(), eye.pitchStep()),
+                            white, background);
+                }
+            } else {
+                drawLine(graphics, client, x, eyeY + lineHeight, "NO TARGET IN EYE RANGE", white, background);
+            }
+            drawLine(graphics, client, x, eyeY + lineHeight * (eye.showRotation.get() ? 3 : 2),
+                    "PREVIEW ONLY - NO AIM / ATTACK / REACH CHANGE", 0xFFFFD18A, background);
         }
     }
 

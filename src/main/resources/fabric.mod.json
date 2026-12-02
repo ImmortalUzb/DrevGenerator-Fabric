@@ -1,0 +1,7 @@
+{
+ "schemaVersion":1,"id":"grave","version":"${version}","name":"GRAVE Client",
+ "description":"A modular, configurable Minecraft client-side experience.",
+ "authors":["ImmortalUzb"],"environment":"client",
+ "entrypoints":{"client":["dev.grave.client.GraveClient"]},
+ "depends":{"fabricloader":">=0.18.1","minecraft":"1.21.11","java":">=21","fabric-api":"*"}
+}
